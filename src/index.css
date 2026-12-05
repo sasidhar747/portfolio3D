@@ -1,0 +1,235 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-experimental: 'Syne', 'Space Grotesk', system-ui, sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --bg-primary: #F5F7FF;
+  --bg-secondary: #E8EEFF;
+  --bg-tertiary: #EEF2FF;
+  --bg-card: rgba(255, 255, 255, 0.82);
+  --bg-card-solid: #FFFFFF;
+  --bg-nav: rgba(245, 247, 255, 0.8);
+  --text-primary: #090B18;
+  --text-secondary: #3F4766;
+  --text-muted: #647091;
+  --border-subtle: rgba(16, 26, 56, 0.1);
+  --border-strong: rgba(151, 71, 255, 0.35);
+  --accent-purple: #7E22CE;
+  --accent-blue: #3B5BDB;
+  --accent-cyan: #0099B8;
+  --accent-pink: #DB2777;
+  --accent-coral: #E11D48;
+  --accent-orange: #EA580C;
+  --shadow-card: 0 18px 45px -18px rgba(16, 26, 56, 0.14);
+  --shadow-glow: 0 24px 60px -18px rgba(151, 71, 255, 0.22);
+  --grid-line: rgba(16, 26, 56, 0.05);
+}
+
+html.dark {
+  --bg-primary: #090B18;
+  --bg-secondary: #101A38;
+  --bg-tertiary: #17102B;
+  --bg-card: rgba(16, 26, 56, 0.52);
+  --bg-card-solid: #10162E;
+  --bg-nav: rgba(9, 11, 24, 0.76);
+  --text-primary: #F8FAFC;
+  --text-secondary: #A5B4D4;
+  --text-muted: #7080A8;
+  --border-subtle: rgba(148, 163, 184, 0.15);
+  --border-strong: rgba(0, 229, 255, 0.36);
+  --accent-purple: #9747FF;
+  --accent-blue: #456BFF;
+  --accent-cyan: #00E5FF;
+  --accent-pink: #FF4FD8;
+  --accent-coral: #FF6B6B;
+  --accent-orange: #FF9B42;
+  --shadow-card: 0 22px 55px -20px rgba(0, 0, 0, 0.78);
+  --shadow-glow: 0 28px 75px -20px rgba(151, 71, 255, 0.32), 0 0 36px -14px rgba(0, 229, 255, 0.2);
+  --grid-line: rgba(151, 71, 255, 0.065);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  transition: background-color 0.35s ease, color 0.35s ease;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Hide native cursor only when custom desktop cursor is active */
+@media (pointer: fine) {
+  body.has-custom-cursor,
+  body.has-custom-cursor a,
+  body.has-custom-cursor button,
+  body.has-custom-cursor input,
+  body.has-custom-cursor textarea,
+  body.has-custom-cursor [role="button"] {
+    cursor: none !important;
+  }
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
+}
+
+.font-experimental {
+  font-family: var(--font-experimental);
+}
+
+.font-mono-code {
+  font-family: var(--font-mono);
+}
+
+.bg-cosmic-canvas {
+  background-color: var(--bg-primary);
+  background-image:
+    radial-gradient(ellipse 80% 50% at 15% -10%, rgba(151, 71, 255, 0.2), transparent 60%),
+    radial-gradient(ellipse 65% 45% at 88% 8%, rgba(0, 229, 255, 0.14), transparent 55%),
+    radial-gradient(ellipse 70% 50% at 50% 100%, rgba(23, 16, 43, 0.55), transparent 65%),
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 56px 56px, 56px 56px;
+}
+
+html.light .bg-cosmic-canvas {
+  background-image:
+    radial-gradient(ellipse 80% 50% at 15% -10%, rgba(151, 71, 255, 0.12), transparent 60%),
+    radial-gradient(ellipse 65% 45% at 88% 8%, rgba(0, 229, 255, 0.12), transparent 55%),
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 56px 56px, 56px 56px;
+}
+
+.glass-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.glass-card:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-glow);
+}
+
+.gradient-text {
+  background: linear-gradient(125deg, #9747FF 0%, #456BFF 32%, #00E5FF 64%, #FF4FD8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gradient-text-sunset {
+  background: linear-gradient(120deg, #FF4FD8 0%, #FF6B6B 48%, #FF9B42 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.btn-gradient {
+  background: linear-gradient(135deg, #9747FF 0%, #456BFF 50%, #00E5FF 100%);
+  color: #FFFFFF;
+  box-shadow: 0 12px 30px -8px rgba(69, 107, 255, 0.6), 0 0 20px -6px rgba(0, 229, 255, 0.45);
+  transition: transform 0.2s ease, box-shadow 0.25s ease, filter 0.25s ease;
+}
+
+.btn-gradient:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 40px -8px rgba(151, 71, 255, 0.68), 0 0 28px -4px rgba(0, 229, 255, 0.6);
+  filter: brightness(1.08);
+}
+
+.btn-gradient:active {
+  transform: translateY(0);
+}
+
+/* Marquee animation for subtle experimental background typography */
+@keyframes marqueeSlow {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee-slow {
+  animation: marqueeSlow 36s linear infinite;
+}
+
+/* Orbit animations for Skills Universe */
+@keyframes orbitSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-orbit-slow {
+  animation: orbitSpin 42s linear infinite;
+}
+
+.animate-orbit-reverse {
+  animation: orbitSpin 58s linear infinite reverse;
+}
+
+/* Focus visibility for keyboard accessibility */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #00E5FF;
+  outline-offset: 3px;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #9747FF, #00E5FF);
+  border-radius: 9999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee-slow,
+  .animate-orbit-slow,
+  .animate-orbit-reverse {
+    animation: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

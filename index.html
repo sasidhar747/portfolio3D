@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SASIDHAR | Designing the Digital Future — 3D Developer Portfolio</title>
+    <meta
+      name="description"
+      content="Explore the interactive 3D developer portfolio of Gamini Sasidhar Sai Varma (SASIDHAR) — B.Tech IT student and aspiring Full Stack Developer & Software Engineer."
+    />
+    <meta property="og:title" content="SASIDHAR | Designing the Digital Future" />
+    <meta
+      property="og:description"
+      content="Interactive 3D portfolio of Gamini Sasidhar Sai Varma — Aspiring Full Stack Developer, Software Engineer, and AI Enthusiast."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#090B18" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('sasidhar-theme');
+          var theme = saved === 'light' || saved === 'dark' ? saved : 'dark';
+          document.documentElement.classList.remove('dark', 'light');
+          document.documentElement.classList.add(theme);
+        } catch (e) {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
