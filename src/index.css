@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
   --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
@@ -231,5 +232,26 @@ textarea:focus-visible {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #090b18 !important;
+  }
+  .bg-cosmic-canvas {
+    background: #ffffff !important;
+    background-image: none !important;
+  }
+  * {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+  header,
+  .no-print {
+    display: none !important;
   }
 }

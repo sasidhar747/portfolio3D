@@ -4,7 +4,21 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 
 export default function HeroScene3D({ theme = 'dark' }) {
   const containerRef = useRef(null);
+  const themeRefs = useRef({ renderer: null, ambient: null, particleMat: null });
   const [webglFailed, setWebglFailed] = useState(false);
+
+  useEffect(() => {
+    const { renderer, ambient, particleMat } = themeRefs.current;
+    if (renderer) {
+      renderer.toneMappingExposure = theme === 'dark' ? 1.2 : 1.05;
+    }
+    if (ambient) {
+      ambient.intensity = theme === 'dark' ? 0.55 : 0.9;
+    }
+    if (particleMat) {
+      particleMat.opacity = theme === 'dark' ? 0.85 : 0.65;
+    }
+  }, [theme]);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -32,6 +46,16 @@ export default function HeroScene3D({ theme = 'dark' }) {
     renderer.toneMappingExposure = theme === 'dark' ? 1.2 : 1.05;
     container.innerHTML = '';
     container.appendChild(renderer.domElement);
+
+    const handleContextLost = (e) => {
+      e.preventDefault();
+      setWebglFailed(true);
+    };
+    const handleContextRestored = () => {
+      setWebglFailed(false);
+    };
+    renderer.domElement.addEventListener('webglcontextlost', handleContextLost);
+    renderer.domElement.addEventListener('webglcontextrestored', handleContextRestored);
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 100);
@@ -201,6 +225,8 @@ export default function HeroScene3D({ theme = 'dark' }) {
     const particles = new THREE.Points(particleGeo, particleMat);
     scene.add(particles);
 
+    themeRefs.current = { renderer, ambient, particleMat };
+
     // Mouse & Scroll Interaction State
     let pointerX = 0;
     let pointerY = 0;
@@ -248,14 +274,12 @@ export default function HeroScene3D({ theme = 'dark' }) {
 
       const t = reducedMotion ? 0 : clock.getElapsedTime();
 
-      // Subtle mouse + scroll reactivity
       const targetRotY = pointerX * 0.38 + scrollFactor * 0.65;
       const targetRotX = -pointerY * 0.28 + scrollFactor * 0.25;
       masterGroup.rotation.y += (targetRotY - masterGroup.rotation.y) * 0.06;
       masterGroup.rotation.x += (targetRotX - masterGroup.rotation.x) * 0.06;
       masterGroup.position.y = Math.sin(t * 0.9) * 0.14 - scrollFactor * 0.35;
 
-      // Orbit rings & orbs
       torusRing1.rotation.z = t * 0.22;
       torusRing2.rotation.z = -t * 0.18;
 
@@ -279,10 +303,13 @@ export default function HeroScene3D({ theme = 'dark' }) {
     renderFrame();
 
     return () => {
+      themeRefs.current = { renderer: null, ambient: null, particleMat: null };
       observer.disconnect();
       window.removeEventListener('pointermove', handlePointerMove);
       window.removeEventListener('scroll', handleScroll);
       window.removeEventListener('resize', handleResize);
+      renderer.domElement.removeEventListener('webglcontextlost', handleContextLost);
+      renderer.domElement.removeEventListener('webglcontextrestored', handleContextRestored);
       if (rafId) cancelAnimationFrame(rafId);
 
       chromeGeo.dispose();
@@ -303,12 +330,16 @@ export default function HeroScene3D({ theme = 'dark' }) {
       pmrem.dispose();
       renderer.dispose();
     };
-  }, [theme]);
+  }, []);
 
   if (webglFailed) {
     return (
-      <div className="relative w-full h-full flex items-center justify-center">
-        <div className="w-64 h-64 rounded-full bg-gradient-to-tr from-[#9747FF] via-[#456BFF] to-[#00E5FF] opacity-60 blur-xl animate-pulse" />
+      <div className="relative w-full h-full min-h-[360px] sm:min-h-[440px] lg:min-h-[540px] flex items-center justify-center">
+        <div className="relative w-64 h-64 sm:w-80 sm:h-80 flex items-center justify-center">
+          <div className="absolute inset-0 rounded-full border-2 border-dashed border-[#9747FF]/45 animate-orbit-slow" />
+          <div className="absolute inset-6 rounded-full border border-[#00E5FF]/45 animate-orbit-reverse" />
+          <div className="w-36 h-36 sm:w-44 sm:h-44 rounded-full bg-gradient-to-tr from-[#9747FF] via-[#456BFF] to-[#00E5FF] shadow-[0_0_60px_rgba(0,229,255,0.45)] opacity-90" />
+        </div>
       </div>
     );
   }

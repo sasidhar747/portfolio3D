@@ -21,28 +21,49 @@ export default function Navbar({ theme, onToggleTheme }) {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 24);
-    handleScroll();
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+    let ticking = false;
 
-  useEffect(() => {
-    const elements = NAV_LINKS.map((link) => document.getElementById(link.id)).filter(Boolean);
-    if (elements.length === 0) return undefined;
+    const updateActiveSection = () => {
+      ticking = false;
+      const scrollY = window.scrollY;
+      setScrolled(scrollY > 24);
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible.length > 0) setActiveSection(visible[0].target.id);
-      },
-      { rootMargin: '-25% 0px -55% 0px', threshold: [0.1, 0.35, 0.6] }
-    );
+      const nearBottom =
+        window.innerHeight + scrollY >= document.documentElement.scrollHeight - 48;
+      if (nearBottom) {
+        setActiveSection('contact');
+        return;
+      }
 
-    elements.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+      let current = NAV_LINKS[0].id;
+      for (const link of NAV_LINKS) {
+        const el = document.getElementById(link.id);
+        if (!el) continue;
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= 150) {
+          current = link.id;
+        }
+      }
+      setActiveSection(current);
+    };
+
+    const handleScrollOrResize = () => {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(updateActiveSection);
+      }
+      if (window.innerWidth >= 1024) {
+        setMobileOpen(false);
+      }
+    };
+
+    updateActiveSection();
+    window.addEventListener('scroll', handleScrollOrResize, { passive: true });
+    window.addEventListener('resize', handleScrollOrResize, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', handleScrollOrResize);
+      window.removeEventListener('resize', handleScrollOrResize);
+    };
   }, []);
 
   useEffect(() => {
@@ -62,9 +83,11 @@ export default function Navbar({ theme, onToggleTheme }) {
   return (
     <header
       className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? 'border-b border-[var(--border-subtle)] bg-[var(--bg-nav)] backdrop-blur-xl shadow-sm'
-          : 'bg-transparent'
+        mobileOpen
+          ? 'border-b border-[var(--border-subtle)] bg-[var(--bg-card-solid)] shadow-lg'
+          : scrolled
+            ? 'border-b border-[var(--border-subtle)] bg-[var(--bg-nav)] backdrop-blur-xl shadow-sm'
+            : 'bg-transparent'
       }`}
     >
       <nav
@@ -152,7 +175,8 @@ export default function Navbar({ theme, onToggleTheme }) {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.22 }}
-            className="lg:hidden overflow-hidden border-b border-[var(--border-subtle)] bg-[var(--bg-card-solid)]/95 backdrop-blur-xl"
+            style={{ backgroundColor: 'var(--bg-card-solid)' }}
+            className="lg:hidden overflow-hidden border-b border-[var(--border-subtle)] bg-[var(--bg-card-solid)] shadow-2xl"
           >
             <div className="px-4 py-4 space-y-1.5">
               {NAV_LINKS.map((item) => {

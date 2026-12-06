@@ -11,8 +11,10 @@ import Education from './components/Education';
 import Interests from './components/Interests';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
+import ResumeModal from './components/ResumeModal';
 
 export default function App() {
+  const [resumeOpen, setResumeOpen] = useState(false);
   const [theme, setTheme] = useState(() => {
     try {
       const saved = localStorage.getItem('sasidhar-theme');
@@ -40,29 +42,33 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen bg-cosmic-canvas text-[var(--text-primary)] relative selection:bg-[#9747FF]/35 selection:text-white">
-        <CustomCursor />
+        <div className={resumeOpen ? 'no-print' : ''}>
+          <CustomCursor />
 
-        <a
-          href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:px-4 focus:py-2 focus:rounded-xl focus:bg-[#9747FF] focus:text-white focus:font-semibold"
-        >
-          Skip to main content
-        </a>
+          <a
+            href="#main-content"
+            className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:px-4 focus:py-2 focus:rounded-xl focus:bg-[#9747FF] focus:text-white focus:font-semibold"
+          >
+            Skip to main content
+          </a>
 
-        <Navbar theme={theme} onToggleTheme={toggleTheme} />
+          <Navbar theme={theme} onToggleTheme={toggleTheme} />
 
-        <main id="main-content">
-          <Hero theme={theme} />
-          <About />
-          <Skills />
-          <Projects />
-          <Experience />
-          <Education />
-          <Interests />
-          <Contact />
-        </main>
+          <main id="main-content">
+            <Hero theme={theme} onOpenResume={() => setResumeOpen(true)} />
+            <About />
+            <Skills />
+            <Projects />
+            <Experience onOpenResume={() => setResumeOpen(true)} />
+            <Education />
+            <Interests />
+            <Contact />
+          </main>
 
-        <Footer />
+          <Footer />
+        </div>
+
+        <ResumeModal open={resumeOpen} onClose={() => setResumeOpen(false)} />
       </div>
     </MotionConfig>
   );

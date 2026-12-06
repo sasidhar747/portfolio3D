@@ -1,12 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowDown, ArrowRight, Mail, Sparkles } from 'lucide-react';
+import { ArrowDown, ArrowRight, FileText, Mail, Sparkles } from 'lucide-react';
 import HeroScene3D from './HeroScene3D';
 import MagneticButton from './MagneticButton';
 import { GitHubIcon, LinkedInIcon } from './Icons';
 import { profileData } from '../data/portfolioData';
 
-export default function Hero({ theme }) {
+export default function Hero({ theme, onOpenResume }) {
   const [roleIndex, setRoleIndex] = useState(0);
 
   useEffect(() => {
@@ -66,7 +66,7 @@ export default function Hero({ theme }) {
                 <Sparkles className="w-3.5 h-3.5" />
                 {profileData.brandName}
               </span>
-              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-xs font-medium text-emerald-400">
+              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-emerald-500/35 bg-emerald-500/10 text-xs font-medium text-emerald-700 dark:text-emerald-400">
                 <span className="relative flex h-2 w-2">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
@@ -157,6 +157,17 @@ export default function Hero({ theme }) {
                 <Mail className="w-4 h-4 text-[#FF4FD8]" />
                 <span>Email</span>
               </a>
+
+              {onOpenResume && (
+                <button
+                  type="button"
+                  onClick={onOpenResume}
+                  className="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl glass-card border border-[var(--border-strong)] text-sm font-medium text-[var(--text-primary)] hover:-translate-y-0.5 transition-all cursor-pointer"
+                >
+                  <FileText className="w-4 h-4 text-[var(--accent-cyan)]" />
+                  <span>Quick Resume</span>
+                </button>
+              )}
             </div>
           </motion.div>
 

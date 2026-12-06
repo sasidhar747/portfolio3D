@@ -6,15 +6,32 @@ import { aboutLayers, profileData } from '../data/portfolioData';
 
 function AboutCore3D() {
   const hostRef = useRef(null);
+  const [shouldRender, setShouldRender] = useState(false);
+  const [webglFailed, setWebglFailed] = useState(false);
 
   useEffect(() => {
     const host = hostRef.current;
     if (!host) return undefined;
 
+    const rangeObserver = new IntersectionObserver(
+      ([entry]) => {
+        setShouldRender(entry.isIntersecting);
+      },
+      { rootMargin: '320px 0px', threshold: 0.01 }
+    );
+    rangeObserver.observe(host);
+    return () => rangeObserver.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const host = hostRef.current;
+    if (!host || !shouldRender || webglFailed) return undefined;
+
     let renderer;
     try {
       renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     } catch {
+      setWebglFailed(true);
       return undefined;
     }
 
@@ -24,6 +41,12 @@ function AboutCore3D() {
     renderer.setSize(w, h);
     host.innerHTML = '';
     host.appendChild(renderer.domElement);
+
+    const handleContextLost = (e) => {
+      e.preventDefault();
+      setWebglFailed(true);
+    };
+    renderer.domElement.addEventListener('webglcontextlost', handleContextLost);
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(40, w / h, 0.1, 50);
@@ -72,7 +95,7 @@ function AboutCore3D() {
       ([entry]) => {
         visible = entry.isIntersecting;
       },
-      { threshold: 0.05 }
+      { threshold: 0.02 }
     );
     observer.observe(host);
 
@@ -105,6 +128,7 @@ function AboutCore3D() {
     return () => {
       observer.disconnect();
       window.removeEventListener('resize', handleResize);
+      renderer.domElement.removeEventListener('webglcontextlost', handleContextLost);
       if (rafId) cancelAnimationFrame(rafId);
       coreGeo.dispose();
       coreMat.dispose();
@@ -113,10 +137,24 @@ function AboutCore3D() {
       ringGeo.dispose();
       ringMat.dispose();
       renderer.dispose();
+      host.innerHTML = '';
     };
-  }, []);
+  }, [shouldRender, webglFailed]);
 
-  return <div ref={hostRef} className="w-full h-64 sm:h-72" aria-hidden="true" />;
+  return (
+    <div
+      ref={hostRef}
+      className="w-full h-64 sm:h-72 flex items-center justify-center"
+      aria-hidden="true"
+    >
+      {(!shouldRender || webglFailed) && (
+        <div className="relative w-36 h-36 flex items-center justify-center">
+          <div className="absolute inset-0 rounded-full border border-[#00E5FF]/45 animate-orbit-slow" />
+          <div className="w-20 h-20 rounded-2xl rotate-45 bg-gradient-to-br from-[#456BFF] via-[#9747FF] to-[#00E5FF] shadow-[0_0_32px_rgba(69,107,255,0.45)]" />
+        </div>
+      )}
+    </div>
+  );
 }
 
 export default function About() {
@@ -144,7 +182,7 @@ export default function About() {
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
+            viewport={{ once: true, amount: 0.02 }}
             transition={{ duration: 0.55 }}
             onMouseMove={handleParallax}
             onMouseLeave={() => setTilt({ x: 0, y: 0 })}
@@ -184,7 +222,7 @@ export default function About() {
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
+              viewport={{ once: true, amount: 0.02 }}
               transition={{ duration: 0.5 }}
               className="glass-card rounded-3xl p-7 sm:p-8 space-y-4"
             >
@@ -202,7 +240,7 @@ export default function About() {
                   key={layer.id}
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
+                  viewport={{ once: true, amount: 0.02 }}
                   transition={{ duration: 0.45, delay: idx * 0.07 }}
                   className="glass-card rounded-2xl p-5 relative overflow-hidden group hover:-translate-y-1"
                 >

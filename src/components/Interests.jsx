@@ -25,7 +25,7 @@ export default function Interests() {
               key={item.title}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.15 }}
+              viewport={{ once: true, amount: 0.02 }}
               transition={{ duration: 0.4, delay: idx * 0.05 }}
               className={`glass-card rounded-3xl p-6 group hover:-translate-y-1.5 relative overflow-hidden ${
                 idx === 0 ? 'sm:col-span-2 lg:col-span-2' : ''
